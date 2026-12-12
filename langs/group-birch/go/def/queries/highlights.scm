@@ -1,3 +1,14 @@
+; Identifiers
+;
+; These generic captures come first: when several patterns capture the same
+; node, the one that appears later in this file takes precedence. Keeping them
+; above the call and definition patterns lets method calls and function names
+; keep their function captures instead of falling back to @property/@variable.
+
+(type_identifier) @type
+(field_identifier) @property
+(identifier) @variable
+
 ; Function calls
 
 (call_expression
@@ -18,12 +29,6 @@
 
 (method_declaration
   name: (field_identifier) @function.method)
-
-; Identifiers
-
-(type_identifier) @type
-(field_identifier) @property
-(identifier) @variable
 
 ; Operators
 
